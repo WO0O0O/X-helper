@@ -1,20 +1,50 @@
-# X-helper
+<p align="center">
+<img src="assets/hero.svg" width="100%" alt="Robots do the homework. You press Post. One robot finds the news, one checks the facts, one suggests openings, and only you press Post.">
+</p>
 
-A Claude Code skill and two small scripts that help you run your own X account. They find news, check facts, suggest replies and count what worked. **You write the final words and press Post.**
+<p align="center">
+<a href="https://github.com/WO0O0O/X-helper/actions/workflows/tests.yml"><img src="https://github.com/WO0O0O/X-helper/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+<img src="https://img.shields.io/badge/Claude%20Code-skill-FF8A3D?style=flat-square" alt="Claude Code skill">
+<img src="https://img.shields.io/badge/dependencies-0-FF8A3D?style=flat-square" alt="No dependencies">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-FF8A3D?style=flat-square" alt="MIT licence"></a>
+</p>
 
-It never posts, replies, likes, follows or logs in. There are no API keys, no browser cookies and nothing to install beyond Python 3 and Claude Code.
+<p align="center">
+<a href="#start-in-two-minutes"><b>Start</b></a> ·
+<a href="#what-you-can-type">Commands</a> ·
+<a href="#the-two-scripts">Scripts</a> ·
+<a href="#what-it-wont-do">Limits</a>
+</p>
 
-## Start
+X-helper finds news, checks facts, suggests replies and counts what worked. You write the final words and press Post. It never logs in to X, so it needs no API key, password or cookies.
+
+<img src="assets/demo.svg" width="100%" alt="Example. You paste a post saying just run 20 agents in parallel, and your view: lol no. X-helper says reply, and offers your own result, a question and a joke. You pick the question, reword it and send it yourself.">
+
+## Start in two minutes
+
+You need Python 3 and [Claude Code](https://code.claude.com/docs/en/setup).
 
 ```bash
 git clone https://github.com/WO0O0O/X-helper.git
 cd X-helper
 cp -r template me
+claude
 ```
 
-Fill in `me/about.md` and `me/voice.md`. Ten minutes is enough. Then open Claude Code in the folder and type `/x-desk`.
+Then type:
 
-`me/` is ignored by git, so your drafts and numbers are never committed. Claude Code does send the files it reads to Anthropic, as with any project, so keep real secrets out of `me/`.
+```
+/x-desk reply
+```
+
+Paste a post you'd like to answer, and add what you really think of it. Fill in `me/about.md` and `me/voice.md` when you have ten minutes. That's when it starts to sound like you.
+
+> [!IMPORTANT]
+> Git ignores `me/`, so your drafts and numbers are never committed. Claude Code does send the files it reads to Anthropic, as with any project, so keep real secrets out of `me/`.
+
+## Who does what
+
+<img src="assets/loop.svg" width="100%" alt="Claude finds news, you pick. Claude digs out the facts, you write. Claude checks, you post. Claude counts what worked.">
 
 ## What you can type
 
@@ -28,35 +58,58 @@ Fill in `me/about.md` and `me/voice.md`. Ten minutes is enough. Then open Claude
 | `/x-desk log` + the link and your words | A record that teaches it your voice |
 | `/x-desk review` | This week's posts against your normal, and what to try next |
 
-## Three habits that matter
+**Three habits make it much better**
 
 1. **Add your opinion when you paste a post**, even three words. No opinion in, bland reply out.
 2. **Log your final words every time.** That is how it learns to sound like you.
-3. **Ask it to run tests, not give opinions.** Your own result is the one thing nobody else can post.
+3. **Ask it to run tests, not give opinions.** Nobody else can post your result.
 
 ## The two scripts
 
-Both use only Python's standard library, and both run without Claude.
+They also work without Claude, and use only Python's standard library.
+
+### Radar: what's new
+
+<img src="assets/radar.svg" width="100%" alt="Five headlines from a real radar run, from Claude's developer blog, Latent Space, the Claude changelog, Hacker News and Simon Willison.">
 
 ```bash
-python3 radar.py --dry-run        # look at the news, remember nothing
-python3 radar.py                  # save a page in radar/ and don't repeat those stories
-python3 review.py                 # this week against your normal
-python3 -m unittest               # run the tests, no network
+python3 radar.py --dry-run    # look, and remember nothing
+python3 radar.py              # save a page in radar/, and don't repeat those stories
 ```
 
-- **Radar** reads public feeds from Anthropic, OpenAI, Hacker News and others. Change the list in `sources.json`.
-- **Review** compares each post with your middle post from the last 20. It won't name a normal before 10 posts, or call a test before 8 posts a side.
+It reads public feeds from Anthropic, OpenAI, Hacker News and others. Change the list in [`sources.json`](sources.json).
 
-## Limits
+### Review: what worked
 
-- It can't see X. You paste the posts.
-- The order of the news is a simple word score, so skim the rest.
-- It's new, built for one person's account. There are no growth results to show yet.
-- Tested on a Mac with Python 3.14.
+<img src="assets/chart.svg" width="100%" alt="Example chart with made-up numbers: 20 posts, a middle post of 124 views, and two orange bars at 1,310 and 860 views.">
 
-## Why it doesn't post for you
+```bash
+python3 review.py                          # this week against your normal
+python3 review.py --chart me/chart.svg     # and draw the picture
+```
 
-X [restricts automated posting, liking and replying](https://help.x.com/en/rules-and-policies/x-automation). Mostly, though, people follow people.
+Your normal is the middle post of your last 20, so one lucky hit doesn't fool you. It won't call anything a hit before you have 10 posts, or compare two styles before each has 8. The chart above uses [made-up numbers](assets/example-posts.csv).
 
-MIT licence.
+## What it won't do
+
+- **Post, reply, like, follow or log in.** X [restricts automating these](https://help.x.com/en/rules-and-policies/x-automation). Mostly, though, people follow people.
+- **See X.** You paste the posts.
+- **Promise growth.** It's new and built for one person's account, so there are no results to show yet.
+- **Rank news perfectly.** The order is a simple word score, so skim the rest.
+
+<details>
+<summary><b>What's in here</b></summary>
+
+| Path | What it is |
+|---|---|
+| [`.claude/skills/x-desk/`](.claude/skills/x-desk/SKILL.md) | The skill: every mode and its limits |
+| [`radar.py`](radar.py), [`review.py`](review.py) | The two scripts |
+| [`template/`](template/) | Blank files to copy into `me/` |
+| [`assets/make.py`](assets/make.py) | Draws every picture here except the chart, which `review.py` draws |
+| `test_radar.py`, `test_review.py` | Run with `python3 -m unittest`. No network needed |
+
+</details>
+
+## Licence
+
+MIT. The fonts in `assets/fonts` are under the SIL Open Font License. X-helper is an independent project, not affiliated with X or Anthropic.

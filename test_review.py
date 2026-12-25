@@ -6,6 +6,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 
 import review
 
@@ -85,6 +86,36 @@ class Review(unittest.TestCase):
         week = self.run_on(rows)[1].split("## Last 7 days")[1].split("##")[0]
         self.assertIn("post 25 (300 views, 3.0 times normal)", week)
         self.assertNotIn("too old", week)
+
+    def test_chart_marks_only_real_hits(self):
+        rows = [dict(day=dt.date(2027, 1, d), views_48h=100, first_line="a <b> & c", topic="", url="") for d in range(1, 11)]
+        rows.append(dict(rows[0], day=dt.date(2027, 1, 12), views_48h=900))
+        drawing = review.chart(rows)
+        ElementTree.fromstring(drawing)
+        self.assertEqual(drawing.count('rx="5" fill="#FF8A3D"'), 1)
+        self.assertIn("a &lt;b&gt; &amp; c", drawing)
+        self.assertNotIn('fill="#FF8A3D"', review.chart(rows[-5:]))
+
+    def test_chart_never_overwrites_the_numbers(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "posts.csv"
+            path.write_text(",".join(COLUMNS) + "\n")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(review.main([str(path), "--chart", str(path)], TODAY), 1)
+                self.assertEqual(review.main([str(path), "--chart", folder + "/a.svg"], TODAY), 1)
+            self.assertEqual(path.read_text(), ",".join(COLUMNS) + "\n")
+
+    def test_chart_replaces_only_its_own_charts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path, picture = Path(folder) / "posts.csv", Path(folder) / "a.svg"
+            path.write_text(",".join(COLUMNS) + "\n" + ",".join(post(1, 50).values()) + "\n")
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                picture.write_text("<svg>logo</svg>")
+                self.assertEqual(review.main([str(path), "--chart", str(picture)], TODAY), 1)
+                self.assertEqual(picture.read_text(), "<svg>logo</svg>")
+                picture.unlink()
+                for _ in range(2):
+                    self.assertEqual(review.main([str(path), "--chart", str(picture)], TODAY), 0)
 
     def test_normal_of_zero_is_said(self):
         self.assertIn("normal is 0 views", self.run_on([post(d, 0) for d in range(1, 11)])[1])
