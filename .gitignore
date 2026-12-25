@@ -1,0 +1,11 @@
+# Your own files: voice, ideas, drafts and numbers. Never published.
+me/
+
+# Radar output and memory
+radar/
+seen.json
+seen.tmp
+__pycache__/
+.DS_Store
+.env*
+.claude/settings.local.json

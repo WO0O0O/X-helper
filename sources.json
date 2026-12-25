@@ -1,0 +1,14 @@
+[
+  {"name": "Claude Code releases", "url": "https://github.com/anthropics/claude-code/releases.atom", "kind": "feed", "weight": 3},
+  {"name": "Codex releases", "url": "https://github.com/openai/codex/releases.atom", "kind": "feed", "weight": 2, "skip": "alpha|beta|nightly"},
+  {"name": "Claude changelog", "url": "https://claude.com/changelog/rss.xml", "kind": "feed", "weight": 4},
+  {"name": "Claude developer blog", "url": "https://claude.dev/rss.xml", "kind": "feed", "weight": 10},
+  {"name": "Anthropic news", "url": "https://www.anthropic.com/news", "kind": "anthropic", "weight": 2},
+  {"name": "OpenAI news", "url": "https://openai.com/news/rss.xml", "kind": "feed", "weight": 2},
+  {"name": "Boris Cherny", "url": "https://borischerny.com/feed.xml", "kind": "feed", "weight": 10},
+  {"name": "Addy Osmani", "url": "https://addyosmani.com/rss.xml", "kind": "feed", "weight": 9},
+  {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "kind": "feed", "weight": 2},
+  {"name": "Latent Space", "url": "https://www.latent.space/feed", "kind": "feed", "weight": 2},
+  {"name": "Hacker News", "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E80&hitsPerPage=100", "kind": "hn", "weight": 1, "must_match": true},
+  {"name": "Popular papers", "url": "https://huggingface.co/api/daily_papers?limit=50", "kind": "hf", "weight": 0, "must_match": true}
+]
