@@ -59,6 +59,11 @@ class Parsing(unittest.TestCase):
         self.assertEqual(radar.safe_link("https://[bad"), "")
         self.assertNotIn(")", radar.safe_link("https://a.test/x)[y](https://evil.test"))
 
+    def test_a_nested_scheme_cannot_leave_a_link(self):
+        out = radar.clean("https:https:////evil.com and &amp;#104;ttps://evil.org")
+        self.assertNotIn("//", out)
+        self.assertNotIn("&#", out)
+
     def test_only_https_sources(self):
         for url in ("http://a.test", "file:///etc/hosts"):
             with self.assertRaises(ValueError):

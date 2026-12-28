@@ -38,6 +38,8 @@ def clean(text, limit=160):
     text = re.sub(r"[\x00-\x1f\x7f\u200b-\u200f\u2028-\u202e\u2066-\u2069]", " ", text)
     text = re.sub(r"[<>\[\]`|*\\]", "", text)
     text = re.sub(r"(?i)\b(https?|ftp)://|\bwww\.", "", text)
+    text = re.sub(r":?//+", " ", text)  # also what the line above leaves behind, as in https:https:////x
+    text = re.sub(r"&(?=#?\w)", "& ", text)
     text = " ".join(text.split())
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
 
