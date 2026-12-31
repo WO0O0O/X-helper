@@ -92,9 +92,9 @@ class Review(unittest.TestCase):
         rows.append(dict(rows[0], day=dt.date(2027, 1, 12), views_48h=900))
         drawing = review.chart(rows)
         ElementTree.fromstring(drawing)
-        self.assertEqual(drawing.count('rx="5" fill="#FF8A3D"'), 1)
+        self.assertEqual(drawing.count('rx="5" fill="#1D9BF0"'), 1)
         self.assertIn("a &lt;b&gt; &amp; c", drawing)
-        self.assertNotIn('fill="#FF8A3D"', review.chart(rows[-5:]))
+        self.assertNotIn('fill="#1D9BF0"', review.chart(rows[-5:]))
 
     def test_chart_never_overwrites_the_numbers(self):
         with tempfile.TemporaryDirectory() as folder:

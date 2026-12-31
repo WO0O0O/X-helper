@@ -121,7 +121,7 @@ def review(rows, problems, today):
 
 
 def chart(rows, note=""):
-    """An SVG bar for each of the last 20 posts with 48-hour views. Hits are orange, the dashed line is normal."""
+    """An SVG bar for each of the last 20 posts with 48-hour views. Hits are blue, the dashed line is normal."""
     rows = [r for r in rows if r["views_48h"] is not None][-NORMAL_FROM:]
     if not rows:
         raise ValueError("there are no posts with 48-hour views to draw yet")
@@ -135,20 +135,20 @@ def chart(rows, note=""):
     title = f"Last {len(rows)} posts: views after 48 hours"
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" '
            f'aria-label="{title}. Middle post: {show(normal)} views." font-family="system-ui,-apple-system,Segoe UI,sans-serif">'
-           '<rect width="1100" height="520" rx="20" fill="#0D0D0F"/>', words(left, 58, title, 28, "#F4F1EA", 'font-weight="700"')]
+           '<rect width="1100" height="520" rx="20" fill="#000000"/>', words(left, 58, title, 28, "#E7E9EA", 'font-weight="700"')]
     for i, row in enumerate(rows):
         views = row["views_48h"]
         hit, height = enough and normal and views >= HIT * normal, max(tall * views / top, 2)
         x, y = left + i * step + step * 0.14, floor - height
-        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{step * 0.72:.1f}" height="{height:.1f}" rx="5" fill="{"#FF8A3D" if hit else "#6C675F"}">'
+        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{step * 0.72:.1f}" height="{height:.1f}" rx="5" fill="{"#1D9BF0" if hit else "#536471"}">'
                    f'<title>{html.escape(label(row))} ({views:,} views)</title></rect>')
         if hit or views == top:
-            out.append(words(x + step * 0.36, y - 12, f"{views:,}", 20, "#FF8A3D" if hit else "#F4F1EA", 'text-anchor="middle" font-weight="700"'))
+            out.append(words(x + step * 0.36, y - 12, f"{views:,}", 20, "#1D9BF0" if hit else "#E7E9EA", 'text-anchor="middle" font-weight="700"'))
     y = floor - tall * normal / top
-    out.append(f'<path d="M{left} {y:.1f}H{left + width}" stroke="#F4F1EA" stroke-width="2" stroke-dasharray="7 7"/>')
-    out.append(words(left, 466, f"{rows[0]['day']:%d %b}", 17, "#A39E94") + words(left + width, 466, f"{rows[-1]['day']:%d %b}", 17, "#A39E94", 'text-anchor="end"'))
-    key = f"Dashed line: middle post, {show(normal)} views. " + (f"Orange: {HIT} times that or more." if enough else f"Too few posts to call hits: {MIN_POSTS} needed.")
-    out.append(words(left, 498, " ".join((key, note)).strip(), 17, "#A39E94"))
+    out.append(f'<path d="M{left} {y:.1f}H{left + width}" stroke="#E7E9EA" stroke-width="2" stroke-dasharray="7 7"/>')
+    out.append(words(left, 466, f"{rows[0]['day']:%d %b}", 17, "#71767B") + words(left + width, 466, f"{rows[-1]['day']:%d %b}", 17, "#71767B", 'text-anchor="end"'))
+    key = f"Dashed line: middle post, {show(normal)} views. " + (f"Blue: {HIT} times that or more." if enough else f"Too few posts to call hits: {MIN_POSTS} needed.")
+    out.append(words(left, 498, " ".join((key, note)).strip(), 17, "#71767B"))
     return "\n".join(out) + "</svg>\n"
 
 

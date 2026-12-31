@@ -1,172 +1,146 @@
-"""Draws every picture in the README. Standard library only.
+"""Draws every picture in the README in the look of an X timeline. Standard library only.
 
     python3 assets/make.py
 
-Fonts (Bricolage Grotesque, JetBrains Mono) are under the SIL Open Font License. They are embedded,
-because GitHub shows SVG images without access to outside files. Moving parts stop for people who
-ask their computer for less motion, and every picture still makes sense when it is still.
+Accounts, posts and numbers in these pictures are made up, and each picture that shows one says so.
+No X logo is used. Text uses the reader's own system font. Motion stops for people who ask their
+computer for less of it, and every picture still makes sense when it is still.
 """
-import base64
 import html
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-BG, CARD, LINE, CREAM, DIM, HOT, DEEP, GOOD = (
-    "#0D0D0F", "#19191D", "#34343B", "#F4F1EA", "#A39E94", "#FF8A3D", "#B4501A", "#8FD694")
+BG, CARD, LINE, TEXT, DIM, BLUE, WHITE = "#000000", "#16181C", "#2F3336", "#E7E9EA", "#71767B", "#1D9BF0", "#FFFFFF"
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
+ICONS = {
+    "reply": "M9 2C4.6 2 1 5.3 1 9.4s3.6 7.4 8 7.4h1v3.4c5-2.4 8-6.2 8-10.8C18 5.3 14.4 2 10 2Z",
+    "repost": "M4 16V6h11M1 9l3-3 3 3M16 4v10H5M19 11l-3 3-3-3",
+    "like": "M10 18S1.5 13 1.5 7.3C1.5 4.4 3.6 2.5 6 2.5c1.8 0 3.2 1 4 2.4.8-1.4 2.2-2.4 4-2.4 2.400 0 4.5 1.9 4.500 4.8C18.500 13 10 18 10 18Z",
+    "views": "M3 19v-8M8 19V3M13 19v-6M18 19V8",
+}
 
 
-def fonts():
-    css = ""
-    for name in ("display", "mono"):
-        data = base64.b64encode((HERE / "fonts" / (name + ".woff2")).read_bytes()).decode()
-        css += "@font-face{font-family:%s;src:url(data:font/woff2;base64,%s) format('woff2')}" % (name, data)
-    return css + (".d{font-family:display,system-ui,sans-serif;font-weight:800}"
-                  ".m{font-family:mono,ui-monospace,monospace}"
-                  "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
+def svg(w, h, label, body, css=""):
+    css += "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s" '
+            'font-family="%s"><style>%s</style><rect width="%d" height="%d" rx="16" fill="%s"/>%s</svg>\n'
+            % (w, h, w, h, html.escape(label, True), FONT, css, w, h, BG, body))
 
 
-def svg(w, h, label, body, css="", corner=28):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="%s">'
-            '<style>%s</style><defs><clipPath id="c"><rect width="%d" height="%d" rx="%d"/></clipPath></defs>'
-            '<g clip-path="url(#c)"><rect width="%d" height="%d" fill="%s"/>%s</g></svg>\n'
-            % (w, h, w, h, html.escape(label, True), fonts() + css, w, h, corner, w, h, BG, body))
+def text(x, y, words, size=30, fill=TEXT, weight=400, anchor="start"):
+    return '<text x="%s" y="%s" font-size="%s" fill="%s" font-weight="%s" text-anchor="%s">%s</text>' % (
+        x, y, size, fill, weight, anchor, html.escape(words))
 
 
-def text(x, y, words, size, fill=CREAM, kind="m", extra=""):
-    return '<text class="%s" x="%s" y="%s" font-size="%s" fill="%s" %s>%s</text>' % (
-        kind, x, y, size, fill, extra, html.escape(words))
+def icon(name, x, y, colour=DIM, scale=1.3):
+    return ('<path transform="translate(%d %d) scale(%s)" d="%s" fill="none" stroke="%s" stroke-width="1.6" '
+            'stroke-linecap="round" stroke-linejoin="round"/>' % (x, y, scale, ICONS[name], colour))
 
 
-def clanker(prop="", eyes="open", colour=CREAM):
-    """The mark, in a 160 x 200 box: a robot whose head is a speech bubble."""
-    look = {"open": '<rect class="eye" x="48" y="58" width="14" height="24" rx="7"/><rect class="eye" x="98" y="58" width="14" height="24" rx="7"/>',
-            "happy": '<path d="M44 76q11-16 22 0M94 76q11-16 22 0" fill="none" stroke="%s" stroke-width="8" stroke-linecap="round"/>' % BG}[eyes]
-    return ('<g><path d="M80 24V8" stroke="{c}" stroke-width="7" stroke-linecap="round"/><circle class="lamp" cx="80" cy="7" r="8" fill="{hot}"/>'
-            '<rect x="50" y="134" width="60" height="44" rx="12" fill="{hot}"/><path d="M62 156h36" stroke="{bg}" stroke-width="6" stroke-linecap="round"/>'
-            '<path d="M50 146q-22 4-24 24M110 146q22 4 24 24" fill="none" stroke="{c}" stroke-width="8" stroke-linecap="round"/>'
-            '<circle cx="62" cy="186" r="11" fill="{c}"/><circle cx="98" cy="186" r="11" fill="{c}"/>'
-            '<path d="M34 24h92a20 20 0 0 1 20 20v52a20 20 0 0 1-20 20H78l-26 20v-20H34a20 20 0 0 1-20-20V44a20 20 0 0 1 20-20Z" fill="{c}"/>'
-            '<g fill="{bg}">{look}</g><path d="M68 96h24" stroke="{bg}" stroke-width="6" stroke-linecap="round"/>{prop}</g>'
-            ).format(c=colour, hot=HOT, bg=BG, look=look, prop=prop)
+def rule(y, w):
+    return '<path d="M0 %dH%d" stroke="%s" stroke-width="1.5"/>' % (y, w, LINE)
 
 
-GLASS = '<g transform="translate(118 136) rotate(18)"><circle cx="14" cy="14" r="18" fill="none" stroke="%s" stroke-width="8"/><path d="M27 28l16 18" stroke="%s" stroke-width="9" stroke-linecap="round"/></g>' % (GOOD, GOOD)
-STAMP = '<g transform="translate(116 150)"><circle cx="20" cy="20" r="22" fill="%s"/><path d="M10 21l8 8 14-17" fill="none" stroke="%s" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>' % (GOOD, BG)
-PENCIL = '<g transform="translate(150 128) rotate(38)"><path d="M0 0h16v42l-8 14-8-14Z" fill="%s"/><path d="M0 0h16v9H0Z" fill="%s"/></g>' % (GOOD, CREAM)
-LIFE = (".eye{transform-box:fill-box;transform-origin:50% 50%;animation:bl 4.6s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}"
-        ".lamp{animation:la 1.6s steps(1) infinite}@keyframes la{50%{opacity:.35}}")
+def avatar(x, y, letter, colour):
+    return '<circle cx="%d" cy="%d" r="30" fill="%s"/>%s' % (x, y, colour, text(x, y + 11, letter, 30, WHITE, 700, "middle"))
+
+
+def post(y, letter, colour, name, meta, lines, counts=()):
+    """One post in a 1000-wide column. `y` is its top edge."""
+    out = [avatar(64, y + 56, letter, colour),
+           '<text x="112" y="%d" font-size="28" fill="%s"><tspan fill="%s" font-weight="700">%s</tspan>  %s</text>'
+           % (y + 46, DIM, TEXT, html.escape(name), html.escape(meta))]
+    out += [text(112, y + 90 + i * 40, line) for i, line in enumerate(lines)]
+    base = y + 90 + len(lines) * 40
+    for i, (name_, count) in enumerate(zip(("reply", "repost", "like", "views"), counts)):
+        x = 112 + i * 190
+        out.append(icon(name_, x, base - 6) + text(x + 36, base + 15, count, 23, DIM))
+    return "".join(out)
+
+
+def button(x, y, words, w=140):
+    return ('<rect x="%d" y="%d" width="%d" height="58" rx="29" fill="%s"/>%s'
+            % (x, y, w, BLUE, text(x + w / 2, y + 39, words, 27, WHITE, 700, "middle")))
+
+
+def appear(at, body, total=12):
+    """Show `body` from second `at` until the loop ends. With motion off it is simply visible."""
+    a, key = 100 * at / total, "s%d" % round(at * 10)
+    return ('<g style="animation:%s %ds infinite">%s</g>' % (key, total, body),
+            "@keyframes %s{0%%,%.2f%%{opacity:0}%.2f%%,97%%{opacity:1}100%%{opacity:0}}" % (key, a, a + 2))
 
 
 def logo():
-    return svg(256, 256, "X-helper logo: a robot whose head is a speech bubble",
-               '<rect width="256" height="256" fill="#1E1E23"/><g transform="translate(43 26) scale(1.06)">%s</g>' % clanker(), LIFE, 58)
+    return svg(256, 256, "X-helper logo: a reply bubble",
+               '<path transform="translate(52 50) scale(8)" d="%s" fill="none" stroke="%s" stroke-width="1.6" stroke-linejoin="round"/>'
+               % (ICONS["reply"], BLUE))
 
 
 def hero():
-    w, h, floor = 1280, 600, 520
-    out = [text(60, 118, "Robots do the homework.", 76, CREAM, "d"), text(60, 200, "You press Post.", 76, HOT, "d"),
-           text(63, 250, "A Claude Code skill for running your own X account.", 23, DIM)]
-    out.append('<rect x="60" y="%d" width="900" height="16" rx="8" fill="%s"/><path class="belt" d="M72 %dH948" stroke="%s" '
-               'stroke-width="4" stroke-dasharray="22 18"/>' % (floor, LINE, floor + 8, DIM))
-    for i, (x, prop, job) in enumerate([(110, GLASS, "finds the news"), (410, STAMP, "checks the facts"), (710, PENCIL, "suggests openings")]):
-        out.append('<g transform="translate(%d 322)"><g class="bob" style="animation-delay:%.1fs">%s</g></g>' % (x, i * -0.5, clanker(prop)))
-        out.append(text(x + 80, 570, job, 20, CREAM, "m", 'text-anchor="middle"'))
-    # the draft: rides the belt behind the robots' feet, then drops into your tray
-    out.append('<g class="ride"><g transform="translate(0 446)"><rect width="66" height="74" rx="8" fill="%s" stroke="%s" stroke-width="5"/>'
-               '<path d="M14 22h38M14 37h38M14 52h22" stroke="%s" stroke-width="5" stroke-linecap="round"/></g></g>' % (CREAM, BG, DEEP))
-    out.append('<g class="push"><rect x="1000" y="398" width="220" height="92" rx="46" fill="%s"/>%s</g>'
-               % (HOT, text(1110, 458, "Post", 46, BG, "d", 'text-anchor="middle"')))
-    out.append('<path class="tap" d="M1162 462l0 62 16-14 12 27 14-6-12-27h21Z" fill="%s" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (CREAM, BG))
-    out.append(text(1110, 570, "only you do this", 20, HOT, "m", 'text-anchor="middle"'))
-    css = LIFE + (
-        ".bob{animation:bo 1.9s ease-in-out infinite}@keyframes bo{50%{transform:translateY(-7px)}}"
-        ".belt{animation:be 1s linear infinite}@keyframes be{to{stroke-dashoffset:-40px}}"
-        ".ride{transform:translateX(894px);animation:ri 8s linear infinite}@keyframes ri{0%{transform:translateX(30px);opacity:0}4%{opacity:1}74%{transform:translateX(894px);opacity:1}86%{transform:translateX(894px);opacity:1}90%,100%{transform:translateX(894px);opacity:0}}"
-        ".tap{animation:ta 8s ease-in-out infinite}@keyframes ta{0%,72%{transform:translate(34px,6px)}80%{transform:none}83%{transform:translate(-3px,-5px)}86%{transform:none}100%{transform:translate(34px,6px)}}"
-        ".push{transform-box:fill-box;transform-origin:50% 50%;animation:pu 8s infinite}@keyframes pu{0%,81%,88%,100%{transform:none}84%{transform:scale(.93)}}")
-    return svg(w, h, "Robots do the homework. You press Post. One robot finds the news, one checks the facts and one suggests openings. "
-               "A draft rides past them to a Post button that only you press.", "".join(out), css)
-
-
-def appear(at, body, total=14):
-    """Show `body` from second `at` until the loop ends. With motion off it is simply visible."""
-    a = 100 * at / total
-    return '<g style="animation:s%d %ds infinite">%s</g>' % (round(at * 10), total, body), \
-        "@keyframes s%d{0%%,%.2f%%{opacity:0;transform:translateY(8px)}%.2f%%,97%%{opacity:1;transform:none}100%%{opacity:0}}" % (round(at * 10), a, a + 2.2)
+    w = 1000
+    out = post(8, "A", "#536471", "Example account", "@example · 40m",
+               ["just run 20 agents in parallel"], ("41", "6", "310", "9.2K"))
+    steps = [
+        (1.0, rule(192, w) + post(196, "Y", BLUE, "You", "@you · now", ["ok but what checks the output of all 20?"], ("", "", "", ""))),
+        (2.6, rule(392, w) + text(64, 446, "X-helper suggested it. You reworded it.", 27, DIM) + button(820, 410, "Reply")),
+    ]
+    css = ""
+    for at, body in steps:
+        part, frames = appear(at, body)
+        out, css = out + part, css + frames
+    out += rule(492, w) + text(500, 536, "You write the final words. You press Post. (Made-up example.)", 25, DIM, 400, "middle")
+    return svg(w, 560, "Made-up example. A post says: just run 20 agents in parallel. Under it, your reply: ok but what checks the "
+               "output of all 20? X-helper suggested it, you reworded it, and only you press Reply.", out, css)
 
 
 def demo():
-    w, h = 1100, 700
-    parts, css = [], LIFE
-    base = ['<rect x="0" y="0" width="1100" height="54" fill="%s"/>' % CARD] + [
-        '<circle cx="%d" cy="27" r="8" fill="%s"/>' % (34 + i * 26, c) for i, c in enumerate((HOT, "#E9C46A", GOOD))]
-    base.append(text(550, 34, "Claude Code", 19, DIM, "m", 'text-anchor="middle"'))
-
-    def option(y, name, line, note):
-        return ('<rect x="110" y="%d" width="930" height="76" rx="12" fill="%s"/>' % (y, CARD)
-                + text(134, y + 31, name, 17, HOT) + text(134, y + 58, line, 20) + text(1016, y + 31, note, 16, DIM, "m", 'text-anchor="end"'))
-
-    base.append(text(40, 104, "> /x-desk reply", 23, HOT))
-    base.append(text(62, 142, '"Just run 20 agents in parallel"', 21) + text(478, 142, "me: lol no", 21, GOOD))
-    steps = [
-        (0.6, '<g transform="translate(36 178) scale(.34)">%s</g>' % clanker() + text(110, 206, "REPLY", 23, GOOD, "d") + text(196, 206, "You have a true result for this one.", 20)),
-        (1.5, option(238, "1  your result", "Tried 5, once. 18 of 60 results. A shared fetch limit didn't help.", "from ideas.md")),
-        (2.4, option(326, "2  add something", "What checks the output of all 20?", "a real question")),
-        (3.3, option(414, "3  human", "My usage limit just felt a chill.", "a joke")),
-        (4.8, '<rect x="110" y="326" width="930" height="76" rx="12" fill="none" stroke="%s" stroke-width="4"/>' % HOT),
-        (5.8, text(40, 546, "you, on X:", 20, DIM) + '<rect x="176" y="514" width="690" height="54" rx="27" fill="%s"/>' % CREAM
-         + text(204, 548, "ok but what checks the output of all 20??", 21, BG)),
-        (6.8, '<rect x="886" y="514" width="154" height="54" rx="27" fill="%s"/>' % HOT + text(963, 550, "Reply", 25, BG, "d", 'text-anchor="middle"')),
-    ]
-    for at, body in steps:
-        part, frames = appear(at, body)
-        parts.append(part)
-        css += frames
-    parts.append('<path d="M40 616H1060" stroke="%s" stroke-width="2"/>' % LINE)
-    parts.append(text(40, 656, "It suggests. You rewrite and send. An example, shortened.", 19, DIM))
-    return svg(w, h, "Example. You paste a post saying just run 20 agents in parallel, and your view: lol no. It says reply, and offers three "
-               "options: your own result, a question, a joke. You pick the question, reword it and send it yourself.", "".join(base + parts), css, 20)
+    w = 1000
+    out = post(8, "A", "#536471", "Example account", "@example · 40m", ["just run 20 agents in parallel"]) + rule(166, w)
+    out += text(34, 214, "You type:  /x-desk reply", 27, BLUE) + text(34, 254, "Your view:  lol no", 27, DIM)
+    rows = [("REPLY. You have a true result for this one.", ""), ("1 · your result", "Tried 5 once. Only 2 were any use."),
+            ("2 · a question", "What checks the output of all 20?"), ("3 · a joke", "My usage limit just felt a chill.")]
+    css, y = "", 286
+    for i, (tag, line) in enumerate(rows):
+        if line:
+            body = ('<rect x="24" y="%d" width="952" height="104" rx="16" fill="%s" stroke="%s" stroke-width="1.5"/>' % (y, CARD, LINE)
+                    + text(50, y + 38, tag, 23, DIM) + text(50, y + 80, line))
+            step = 120
+        else:
+            body, step = text(34, y + 28, tag, 27, TEXT, 700), 50
+        part, frames = appear(0.8 + i * 1.1, body)
+        out, css, y = out + part, css + frames, y + step
+    out += text(500, y + 34, "It suggests. You rewrite and send. (Made-up example.)", 25, DIM, 400, "middle")
+    return svg(w, y + 58, "Made-up example. You paste a post saying just run 20 agents in parallel, with your view: lol no. X-helper says "
+               "reply and offers three options: your own result, a question, a joke.", out, css)
 
 
 def loop():
-    """Two lanes: what Claude does and what you do."""
-    w, h, top, low = 1280, 400, 132, 288
-    steps = [("Find", "news worth a post", 0), ("Pick", "what you care about", 1), ("Dig", "facts and 3 openings", 0), ("Write", "in your own words", 1),
-             ("Check", "claims and secrets", 0), ("Post", "and talk to people", 1), ("Count", "what beat normal", 0)]
-    xs = [190 + i * 163 for i in range(len(steps))]
-    out = ['<rect x="0" y="0" width="1280" height="210" fill="%s"/>' % CARD, text(34, 44, "Claude", 25, CREAM, "d"), text(34, 376, "You", 25, HOT, "d")]
-    d = "M%d %d" % (xs[0], top)
-    for i in range(1, len(steps)):
-        y0, y1 = (low if steps[i - 1][2] else top), (low if steps[i][2] else top)
-        mid = (xs[i - 1] + xs[i]) / 2
-        d += "C%s %d %s %d %d %d" % (mid, y0, mid, y1, xs[i], y1)
-    out.append('<path d="%s" fill="none" stroke="%s" stroke-width="5"/><path class="flow" d="%s" fill="none" stroke="%s" stroke-width="5" '
-               'stroke-dasharray="14 26" stroke-linecap="round"/>' % (d, LINE, d, HOT))
-    for x, (name, sub, you) in zip(xs, steps):
-        y = low if you else top
-        out.append('<rect x="%d" y="%d" width="112" height="52" rx="26" fill="%s"/>' % (x - 56, y - 26, HOT if you else CREAM))
-        out.append(text(x, y + 9, name, 25, BG, "d", 'text-anchor="middle"'))
-        out.append(text(x, y + 56 if you else y - 42, sub, 15, DIM, "m", 'text-anchor="middle"'))
-    return svg(w, h, "Claude finds news, you pick. Claude digs out the facts, you write. Claude checks, you post. Claude counts what worked.",
-               "".join(out), ".flow{animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-40px}}")
+    """Who does what, as a thread."""
+    w = 1000
+    steps = [("C", "Claude finds news worth a post"), ("Y", "You pick what you care about"), ("C", "Claude digs out facts and 3 openings"),
+             ("Y", "You write it in your own words"), ("C", "Claude checks claims and secrets"), ("Y", "You post, and talk to people"),
+             ("C", "Claude counts what beat your normal")]
+    out = '<path d="M64 60V%d" stroke="%s" stroke-width="3"/>' % (60 + 88 * (len(steps) - 1), LINE)
+    for i, (who, what) in enumerate(steps):
+        y = 60 + i * 88
+        out += avatar(64, y, who, BLUE if who == "Y" else "#536471") + text(116, y + 11, what, 31, TEXT, 700 if who == "Y" else 400)
+    return svg(w, 60 + 88 * (len(steps) - 1) + 60, "Claude finds news, you pick. Claude digs out the facts, you write. Claude checks, "
+               "you post. Claude counts what worked.", out)
 
 
 def radar():
     """Headlines from a real run on 25 December 2026, cut to fit."""
-    rows = [("Claude developer blog", "Getting the most out of Opus 5.6"), ("Latent Space", "Agent Oversight at OpenAI, Anthropic and Thinking Machines"),
+    rows = [("Claude developer blog", "Getting the most out of Opus 5.6"), ("Latent Space", "Agent Oversight at OpenAI, Anthropic and others"),
             ("Claude changelog", "Better time estimates in Opus 5.6 and Sonnet 5.6"), ("Hacker News", "OpenAI Codex now refuses to compose original music..."),
             ("Simon Willison", "llm-anthropic 0.32")]
-    w, h, css = 1100, 520, ".sweep{transform-origin:930px 150px;animation:sw 5s linear infinite}@keyframes sw{to{transform:rotate(360deg)}}"
-    out = [text(40, 70, "$ python3 radar.py", 25, HOT), text(40, 118, "12 sources. Nothing twice.", 38, CREAM, "d")]
-    out.append('<g transform="translate(158 -10) scale(.83)"><g fill="none" stroke="%s" stroke-width="3">%s</g><path class="sweep" d="M930 150L930 50A100 100 0 0 1 1000 79Z" fill="%s" opacity=".5"/>'
-               % (LINE, "".join('<circle cx="930" cy="150" r="%d"/>' % r for r in (100, 66, 32)), HOT))
-    out += ['<circle class="lamp" style="animation-delay:-%.1fs" cx="%d" cy="%d" r="6" fill="%s"/>' % (i * .5, x, y, GOOD) for i, (x, y) in enumerate([(965, 98), (880, 178), (985, 190)])] + ['</g>']
+    w = 1000
+    out = text(34, 62, "What’s happening", 36, TEXT, 800) + text(966, 62, "python3 radar.py", 24, BLUE, 400, "end") + rule(92, w)
     for i, (source, title) in enumerate(rows):
-        y = 238 + i * 50
-        out.append(text(40, y, ">", 21, HOT) + text(76, y, title, 21) + ('<path d="M40 %dH1060" stroke="%s" stroke-width="1.5"/>' % (y + 17, LINE)))
-        out.append(text(1060, y, source, 16, DIM, "m", 'text-anchor="end"'))
-    out.append(text(40, 496, "Five of the top ten from a real run, 25 December 2026. Shortened.", 17, DIM))
-    return svg(w, h, "A real radar run. Five of the headlines, from Claude's blog, Latent Space, the Claude changelog, Hacker News and Simon Willison.", "".join(out), css + LIFE, 20)
+        y = 92 + i * 96
+        out += text(34, y + 34, source, 22, DIM) + text(34, y + 74, title, 29, TEXT, 700) + rule(y + 96, w)
+    out += text(34, 92 + 5 * 96 + 42, "Five of the top ten from a real run, 25 December 2026. Shortened.", 22, DIM)
+    return svg(w, 92 + 5 * 96 + 66, "A real radar run. Five of the headlines, from Claude's blog, Latent Space, the Claude changelog, "
+               "Hacker News and Simon Willison.", out)
 
 
 def main():

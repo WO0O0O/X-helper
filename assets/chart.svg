@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="Last 20 posts: views after 48 hours. Middle post: 124 views." font-family="system-ui,-apple-system,Segoe UI,sans-serif"><rect width="1100" height="520" rx="20" fill="#0D0D0F"/>
-<text x="60.0" y="58.0" font-size="28" fill="#F4F1EA" font-weight="700">Last 20 posts: views after 48 hours</text>
-<rect x="66.9" y="410.8" width="35.3" height="19.2" rx="5" fill="#6C675F"><title>04 Jan: Made-up post 1 (84 views)</title></rect>
-<rect x="115.9" y="402.5" width="35.3" height="27.5" rx="5" fill="#6C675F"><title>05 Jan: Made-up post 2 (120 views)</title></rect>
-<rect x="164.9" y="416.0" width="35.3" height="14.0" rx="5" fill="#6C675F"><title>06 Jan: Made-up post 3 (61 views)</title></rect>
-<rect x="213.9" y="397.3" width="35.3" height="32.7" rx="5" fill="#6C675F"><title>07 Jan: Made-up post 4 (143 views)</title></rect>
-<rect x="262.9" y="407.8" width="35.3" height="22.2" rx="5" fill="#6C675F"><title>08 Jan: Made-up post 5 (97 views)</title></rect>
-<rect x="311.9" y="130.0" width="35.3" height="300.0" rx="5" fill="#FF8A3D"><title>09 Jan: Made-up post 6 (1,310 views)</title></rect>
-<text x="329.5" y="118.0" font-size="20" fill="#FF8A3D" text-anchor="middle" font-weight="700">1,310</text>
-<rect x="360.9" y="404.8" width="35.3" height="25.2" rx="5" fill="#6C675F"><title>10 Jan: Made-up post 7 (110 views)</title></rect>
-<rect x="409.9" y="412.8" width="35.3" height="17.2" rx="5" fill="#6C675F"><title>11 Jan: Made-up post 8 (75 views)</title></rect>
-<rect x="458.9" y="383.1" width="35.3" height="46.9" rx="5" fill="#6C675F"><title>12 Jan: Made-up post 9 (205 views)</title></rect>
-<rect x="507.9" y="399.8" width="35.3" height="30.2" rx="5" fill="#6C675F"><title>13 Jan: Made-up post 10 (132 views)</title></rect>
-<rect x="556.9" y="409.8" width="35.3" height="20.2" rx="5" fill="#6C675F"><title>14 Jan: Made-up post 11 (88 views)</title></rect>
-<rect x="605.9" y="393.4" width="35.3" height="36.6" rx="5" fill="#6C675F"><title>15 Jan: Made-up post 12 (160 views)</title></rect>
-<rect x="654.9" y="406.9" width="35.3" height="23.1" rx="5" fill="#6C675F"><title>16 Jan: Made-up post 13 (101 views)</title></rect>
-<rect x="703.9" y="375.0" width="35.3" height="55.0" rx="5" fill="#6C675F"><title>17 Jan: Made-up post 14 (240 views)</title></rect>
-<rect x="752.9" y="403.0" width="35.3" height="27.0" rx="5" fill="#6C675F"><title>18 Jan: Made-up post 15 (118 views)</title></rect>
-<rect x="801.9" y="408.9" width="35.3" height="21.1" rx="5" fill="#6C675F"><title>19 Jan: Made-up post 16 (92 views)</title></rect>
-<rect x="850.9" y="389.9" width="35.3" height="40.1" rx="5" fill="#6C675F"><title>20 Jan: Made-up post 17 (175 views)</title></rect>
-<rect x="899.9" y="233.1" width="35.3" height="196.9" rx="5" fill="#FF8A3D"><title>21 Jan: Made-up post 18 (860 views)</title></rect>
-<text x="917.5" y="221.1" font-size="20" fill="#FF8A3D" text-anchor="middle" font-weight="700">860</text>
-<rect x="948.9" y="400.5" width="35.3" height="29.5" rx="5" fill="#6C675F"><title>22 Jan: Made-up post 19 (129 views)</title></rect>
-<rect x="997.9" y="395.6" width="35.3" height="34.4" rx="5" fill="#6C675F"><title>23 Jan: Made-up post 20 (150 views)</title></rect>
-<path d="M60 401.5H1040" stroke="#F4F1EA" stroke-width="2" stroke-dasharray="7 7"/>
-<text x="60.0" y="466.0" font-size="17" fill="#A39E94" >04 Jan</text><text x="1040.0" y="466.0" font-size="17" fill="#A39E94" text-anchor="end">23 Jan</text>
-<text x="60.0" y="498.0" font-size="17" fill="#A39E94" >Dashed line: middle post, 124 views. Orange: 5 times that or more. Made-up numbers.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" role="img" aria-label="Last 20 posts: views after 48 hours. Middle post: 124 views." font-family="system-ui,-apple-system,Segoe UI,sans-serif"><rect width="1100" height="520" rx="20" fill="#000000"/>
+<text x="60.0" y="58.0" font-size="28" fill="#E7E9EA" font-weight="700">Last 20 posts: views after 48 hours</text>
+<rect x="66.9" y="410.8" width="35.3" height="19.2" rx="5" fill="#536471"><title>04 Jan: Made-up post 1 (84 views)</title></rect>
+<rect x="115.9" y="402.5" width="35.3" height="27.5" rx="5" fill="#536471"><title>05 Jan: Made-up post 2 (120 views)</title></rect>
+<rect x="164.9" y="416.0" width="35.3" height="14.0" rx="5" fill="#536471"><title>06 Jan: Made-up post 3 (61 views)</title></rect>
+<rect x="213.9" y="397.3" width="35.3" height="32.7" rx="5" fill="#536471"><title>07 Jan: Made-up post 4 (143 views)</title></rect>
+<rect x="262.9" y="407.8" width="35.3" height="22.2" rx="5" fill="#536471"><title>08 Jan: Made-up post 5 (97 views)</title></rect>
+<rect x="311.9" y="130.0" width="35.3" height="300.0" rx="5" fill="#1D9BF0"><title>09 Jan: Made-up post 6 (1,310 views)</title></rect>
+<text x="329.5" y="118.0" font-size="20" fill="#1D9BF0" text-anchor="middle" font-weight="700">1,310</text>
+<rect x="360.9" y="404.8" width="35.3" height="25.2" rx="5" fill="#536471"><title>10 Jan: Made-up post 7 (110 views)</title></rect>
+<rect x="409.9" y="412.8" width="35.3" height="17.2" rx="5" fill="#536471"><title>11 Jan: Made-up post 8 (75 views)</title></rect>
+<rect x="458.9" y="383.1" width="35.3" height="46.9" rx="5" fill="#536471"><title>12 Jan: Made-up post 9 (205 views)</title></rect>
+<rect x="507.9" y="399.8" width="35.3" height="30.2" rx="5" fill="#536471"><title>13 Jan: Made-up post 10 (132 views)</title></rect>
+<rect x="556.9" y="409.8" width="35.3" height="20.2" rx="5" fill="#536471"><title>14 Jan: Made-up post 11 (88 views)</title></rect>
+<rect x="605.9" y="393.4" width="35.3" height="36.6" rx="5" fill="#536471"><title>15 Jan: Made-up post 12 (160 views)</title></rect>
+<rect x="654.9" y="406.9" width="35.3" height="23.1" rx="5" fill="#536471"><title>16 Jan: Made-up post 13 (101 views)</title></rect>
+<rect x="703.9" y="375.0" width="35.3" height="55.0" rx="5" fill="#536471"><title>17 Jan: Made-up post 14 (240 views)</title></rect>
+<rect x="752.9" y="403.0" width="35.3" height="27.0" rx="5" fill="#536471"><title>18 Jan: Made-up post 15 (118 views)</title></rect>
+<rect x="801.9" y="408.9" width="35.3" height="21.1" rx="5" fill="#536471"><title>19 Jan: Made-up post 16 (92 views)</title></rect>
+<rect x="850.9" y="389.9" width="35.3" height="40.1" rx="5" fill="#536471"><title>20 Jan: Made-up post 17 (175 views)</title></rect>
+<rect x="899.9" y="233.1" width="35.3" height="196.9" rx="5" fill="#1D9BF0"><title>21 Jan: Made-up post 18 (860 views)</title></rect>
+<text x="917.5" y="221.1" font-size="20" fill="#1D9BF0" text-anchor="middle" font-weight="700">860</text>
+<rect x="948.9" y="400.5" width="35.3" height="29.5" rx="5" fill="#536471"><title>22 Jan: Made-up post 19 (129 views)</title></rect>
+<rect x="997.9" y="395.6" width="35.3" height="34.4" rx="5" fill="#536471"><title>23 Jan: Made-up post 20 (150 views)</title></rect>
+<path d="M60 401.5H1040" stroke="#E7E9EA" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="60.0" y="466.0" font-size="17" fill="#71767B" >04 Jan</text><text x="1040.0" y="466.0" font-size="17" fill="#71767B" text-anchor="end">23 Jan</text>
+<text x="60.0" y="498.0" font-size="17" fill="#71767B" >Dashed line: middle post, 124 views. Blue: 5 times that or more. Made-up numbers.</text></svg>

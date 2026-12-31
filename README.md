@@ -1,12 +1,12 @@
 <p align="center">
-<img src="assets/hero.svg" width="100%" alt="Robots do the homework. You press Post. One robot finds the news, one checks the facts, one suggests openings, and only you press Post.">
+<img src="assets/hero.svg" width="100%" alt="Made-up example in the style of an X timeline: a post, and your reply under it. X-helper suggests, you reword it and you press Reply.">
 </p>
 
 <p align="center">
 <a href="https://github.com/WO0O0O/X-helper/actions/workflows/tests.yml"><img src="https://github.com/WO0O0O/X-helper/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-<img src="https://img.shields.io/badge/Claude%20Code-skill-FF8A3D?style=flat-square" alt="Claude Code skill">
-<img src="https://img.shields.io/badge/dependencies-0-FF8A3D?style=flat-square" alt="No dependencies">
-<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-FF8A3D?style=flat-square" alt="MIT licence"></a>
+<img src="https://img.shields.io/badge/Claude%20Code-skill-1D9BF0?style=flat-square" alt="Claude Code skill">
+<img src="https://img.shields.io/badge/dependencies-0-1D9BF0?style=flat-square" alt="No dependencies">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1D9BF0?style=flat-square" alt="MIT licence"></a>
 </p>
 
 <p align="center">
@@ -64,6 +64,16 @@ Paste a post you'd like to answer, and add what you really think of it. Fill in 
 2. **Log your final words every time.** That is how it learns to sound like you.
 3. **Ask it to run tests, not give opinions.** Nobody else can post your result.
 
+## Guides
+
+Readable without installing anything.
+
+| Guide | What's in it |
+|---|---|
+| [How X ranks a post](docs/how-x-ranks-posts.md) | X's public code: the path, the weights, common claims checked |
+| [Growing a small account](docs/growing.md) | Reply habits and post shapes to test |
+| [Knowing what worked](docs/measuring.md) | What to log, and why small tests mislead |
+
 ## The two scripts
 
 They also work without Claude, and use only Python's standard library.
@@ -81,7 +91,7 @@ It reads public feeds from Anthropic, OpenAI, Hacker News and others. Change the
 
 ### Review: what worked
 
-<img src="assets/chart.svg" width="100%" alt="Example chart with made-up numbers: 20 posts, a middle post of 124 views, and two orange bars at 1,310 and 860 views.">
+<img src="assets/chart.svg" width="100%" alt="Example chart with made-up numbers: 20 posts, a middle post of 124 views, and two blue bars at 1,310 and 860 views.">
 
 ```bash
 python3 review.py                          # this week against your normal
@@ -104,6 +114,7 @@ Your normal is the middle post of your last 20, so one lucky hit doesn't fool yo
 |---|---|
 | [`.claude/skills/x-desk/`](.claude/skills/x-desk/SKILL.md) | The skill: every mode and its limits |
 | [`radar.py`](radar.py), [`review.py`](review.py) | The two scripts |
+| [`docs/`](docs/) | The three guides |
 | [`template/`](template/) | Blank files to copy into `me/` |
 | [`assets/make.py`](assets/make.py) | Draws every picture here except the chart, which `review.py` draws |
 | `test_radar.py`, `test_review.py` | Run with `python3 -m unittest`. No network needed |
@@ -112,4 +123,4 @@ Your normal is the middle post of your last 20, so one lucky hit doesn't fool yo
 
 ## Licence
 
-MIT. The fonts in `assets/fonts` are under the SIL Open Font License. X-helper is an independent project, not affiliated with X or Anthropic.
+MIT. X-helper is an independent project, not affiliated with X or Anthropic.
